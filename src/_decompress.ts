@@ -88,9 +88,8 @@ export function _decompress(length: number, resetValue: number, getNextValue: (a
     dictionary[3] = String(c);
     let w = String(c);
     result.push(String(c));
-    const forever = true;
 
-    while (forever) {
+    for (;;) {
         if (data.index > length) {
             return "";
         }

@@ -14,3 +14,7 @@ npm-debug.log*
 
 # Testing files
 *.tmp
+
+# Local Rust builds
+native/target/
+native/*.node

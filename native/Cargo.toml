@@ -1,0 +1,22 @@
+[package]
+name = "lz_string_node"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+hashbrown = { version = "0.17", default-features = false, features = ["default-hasher", "inline-more"] }
+napi = { version = "3", default-features = false, features = ["napi6", "dyn-symbols"] }
+napi-derive = { version = "3", default-features = false }
+
+[build-dependencies]
+napi-build = "2"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = "symbols"

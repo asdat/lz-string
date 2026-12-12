@@ -23,7 +23,7 @@ program
     .addOption(new Option("-v, --verify", "verify before returning").default(true))
     .addOption(new Option("-o, --output <output-file>", "output file, otherwise write to stdout"))
     .addOption(new Option("-q, --quiet", "don't print any error messages"))
-    .addOption(new Option("--lib <file>", "lz-string file to use").default("../dist/index.js").hideHelp())
+    .addOption(new Option("--lib <file>", "lz-string file to use").default("../native/index.cjs").hideHelp())
     .addOption(
         new Option("--legacy", "use legacy mode where uint8array decompression must be an even length").hideHelp(),
     )

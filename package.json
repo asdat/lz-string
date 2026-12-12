@@ -36,6 +36,7 @@
     "exports": {
         ".": {
             "types": "./dist/index.d.ts",
+            "node": "./native/index.cjs",
             "import": "./dist/index.js",
             "require": "./dist/index.cjs"
         },
@@ -47,14 +48,24 @@
         "./package.json": "./package.json"
     },
     "type": "module",
-    "main": "./dist/index.umd.js",
+    "main": "./native/index.cjs",
     "module": "./dist/index.js",
     "types": "./dist/index.d.ts",
     "files": [
         "bin",
-        "dist"
+        "dist",
+        "native/index.cjs",
+        "native/build.cjs",
+        "native/build.rs",
+        "native/Cargo.*",
+        "native/src",
+        "native/lz-string.node"
     ],
     "scripts": {
+        "prepare": "npm run build",
+        "build:native": "node native/build.cjs",
+        "test:native": "node --test native/parity.cjs",
+        "bench:native": "node native/bench.cjs",
         "build": "npm run build:lib && npm run build:cli",
         "build:lib": "vite build",
         "build:cli": "vite build -c vite.config.cli.mts",
@@ -83,6 +94,7 @@
         "commander": "12.1.0",
         "eslint": "8.56.0",
         "eslint-config-prettier": "9.1.0",
+        "lz-string-stable": "npm:lz-string@1.5.0",
         "tslib": "2.6.2",
         "typescript": "5.4.5",
         "vite": "5.2.12",
